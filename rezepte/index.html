@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://fmfmhxrmrbkzuyozinws.supabase.co wss://fmfmhxrmrbkzuyozinws.supabase.co; media-src 'self' data:">
+  <meta name="theme-color" content="#14172b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rezepte">
+  <title>Rezepte</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="timers" class="timers"></div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="sheet" class="sheet hidden"><div class="sheet-box" id="sheet-box"></div></div>
+  <script src="vendor/supabase.js"></script>
+  <script src="recipe-text.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
