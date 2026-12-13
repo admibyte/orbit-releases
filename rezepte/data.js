@@ -5,19 +5,21 @@
   const SB_KEY = 'sb_publishable_unHzLkq8Fs2KdJKIqFooeQ_6DLRRA9P';
   const WEB = 'https://admibyte.github.io/orbit-releases/rezepte/';
   const orbit = window.orbit || null;
-  const sb = window.supabase.createClient(SB_URL, SB_KEY, {
-    // in Orbit nicht selbst erneuern: sonst wird Orbits eigene Anmeldung ungültig (Schlüssel werden beim Erneuern getauscht)
-    auth: { persistSession: !orbit, autoRefreshToken: !orbit, detectSessionInUrl: !orbit, storageKey: 'orbit-rezepte' }
-  });
+  // In Orbit: nur den kurzlebigen Zugangsschlüssel von Orbit benutzen (Orbit erneuert ihn selbst). So bleibt Orbits
+  // eigene Anmeldung unangetastet. Im Browser: normale Anmeldung mit Discord, bleibt auf dem Gerät gespeichert.
+  let tok = null, tokAt = 0;
+  async function orbitToken() {
+    if (tok && Date.now() - tokAt < 4 * 60 * 1000) return tok;
+    const s = await orbit.invoke('recipes:session');
+    tok = s ? s.access_token : null; tokAt = Date.now();
+    return tok;
+  }
+  const sb = orbit
+    ? window.supabase.createClient(SB_URL, SB_KEY, { accessToken: orbitToken })
+    : window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'orbit-rezepte' } });
   const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
   let user = null, book = null;
-
-  async function orbitSession() {
-    const s = await orbit.invoke('recipes:session');
-    if (!s) return null;
-    const { data, error } = await sb.auth.setSession(s);
-    return error ? null : data.session;
-  }
+  const jwtUser = (t) => { try { const p = JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); return { id: p.sub, user_metadata: p.user_metadata || {} }; } catch { return null; } };
 
   const D = {
     orbit: Boolean(orbit),
@@ -26,15 +28,15 @@
     get book() { return book; },
 
     async init() {
-      let session = null;
       if (orbit) {
-        session = await orbitSession();
-        // Orbit erneuert die Anmeldung regelmäßig – hier alle 20 Minuten frisch holen
-        setInterval(() => orbitSession().catch(() => {}), 20 * 60 * 1000);
+        const t = await orbitToken();
+        user = t ? jwtUser(t) : null;
+        // Echtzeit-Verbindung mit frischem Schlüssel versorgen
+        if (t) { sb.realtime.setAuth(t); setInterval(async () => { const n = await orbitToken().catch(() => null); if (n) sb.realtime.setAuth(n); }, 5 * 60 * 1000); }
       } else {
-        session = (await sb.auth.getSession()).data.session;
+        const session = (await sb.auth.getSession()).data.session;
+        user = session ? session.user : null;
       }
-      user = session ? session.user : null;
       if (!user) return false;
       const id = ok(await sb.rpc('my_cookbook'));
       book = ok(await sb.from('cookbooks').select('*').eq('id', id).single());
