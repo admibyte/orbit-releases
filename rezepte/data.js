@@ -5,6 +5,9 @@
   const SB_KEY = 'sb_publishable_unHzLkq8Fs2KdJKIqFooeQ_6DLRRA9P';
   const WEB = 'https://admibyte.github.io/orbit-releases/rezepte/';
   const orbit = window.orbit || null;
+  // In der Orbit-Handy-App eingebettet: Anmeldung von der App übernehmen (kein zweites Anmelden)
+  let appHost = null;
+  try { appHost = !orbit && window.parent !== window && window.parent.OrbitHost ? window.parent.OrbitHost : null; } catch { appHost = null; }
   // In Orbit: nur den kurzlebigen Zugangsschlüssel von Orbit benutzen (Orbit erneuert ihn selbst). So bleibt Orbits
   // eigene Anmeldung unangetastet. Im Browser: normale Anmeldung mit Discord, bleibt auf dem Gerät gespeichert.
   let tok = null, tokAt = 0;
@@ -16,6 +19,8 @@
   }
   const sb = orbit
     ? window.supabase.createClient(SB_URL, SB_KEY, { accessToken: orbitToken })
+    : appHost
+    ? window.supabase.createClient(SB_URL, SB_KEY, { accessToken: () => appHost.token() })
     : window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'orbit-rezepte' } });
   const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
   let user = null, book = null;
@@ -23,6 +28,7 @@
 
   const D = {
     orbit: Boolean(orbit),
+    inApp: Boolean(appHost),
     webUrl: WEB,
     get user() { return user; },
     get book() { return book; },
@@ -33,6 +39,10 @@
         user = t ? jwtUser(t) : null;
         // Echtzeit-Verbindung mit frischem Schlüssel versorgen
         if (t) { sb.realtime.setAuth(t); setInterval(async () => { const n = await orbitToken().catch(() => null); if (n) sb.realtime.setAuth(n); }, 5 * 60 * 1000); }
+      } else if (appHost) {
+        const t = await appHost.token();
+        user = t ? jwtUser(t) : null;
+        if (t) { sb.realtime.setAuth(t); setInterval(async () => { const n = await appHost.token().catch(() => null); if (n) sb.realtime.setAuth(n); }, 5 * 60 * 1000); }
       } else {
         const session = (await sb.auth.getSession()).data.session;
         user = session ? session.user : null;

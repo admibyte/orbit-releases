@@ -1,0 +1,28 @@
+/* Orbit-Symbole */
+.oi { --oi: 44px; color: #fff; width: var(--oi); height: var(--oi); border-radius: calc(var(--oi) * .3); display: inline-grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, #7c6cff, #39d0ff); box-shadow: 0 4px 14px -4px rgba(124, 108, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
+  font-size: calc(var(--oi) * .5); line-height: 1; }
+.oi svg { width: 56%; height: 56%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+.oi-sm { --oi: 28px; }
+.oi-md { --oi: 36px; }
+.oi-screen    { background: linear-gradient(135deg, #8b5cf6, #4f7cff); box-shadow: 0 4px 14px -4px rgba(99, 102, 241, .6), inset 0 1px 0 rgba(255,255,255,.25); }
+.oi-translate { background: linear-gradient(135deg, #06b6d4, #3b82f6); box-shadow: 0 4px 14px -4px rgba(14, 165, 233, .6), inset 0 1px 0 rgba(255,255,255,.25); }
+.oi-bell      { background: linear-gradient(135deg, #fb923c, #ec4899); box-shadow: 0 4px 14px -4px rgba(244, 114, 182, .6), inset 0 1px 0 rgba(255,255,255,.25); }
+.oi-folder    { background: linear-gradient(135deg, #fbbf24, #f97316); box-shadow: 0 4px 14px -4px rgba(251, 146, 60, .6), inset 0 1px 0 rgba(255,255,255,.25); }
+.oi-clipboard { background: linear-gradient(135deg, #34d399, #0ea5a4); box-shadow: 0 4px 14px -4px rgba(16, 185, 129, .6), inset 0 1px 0 rgba(255,255,255,.25); }
+.oi-calendar  { background: linear-gradient(135deg, #f43f5e, #a855f7); box-shadow: 0 4px 14px -4px rgba(236, 72, 153, .6), inset 0 1px 0 rgba(255,255,255,.25); }
+.oi-settings  { background: linear-gradient(135deg, #64748b, #334155); box-shadow: 0 4px 14px -4px rgba(71, 85, 105, .6), inset 0 1px 0 rgba(255,255,255,.2); }
+.oi-friend    { background: linear-gradient(135deg, #38bdf8, #6366f1); }
+.oi-party     { background: linear-gradient(135deg, #facc15, #f472b6); }
+.oi-keyboard, .oi-repeat { background: linear-gradient(135deg, #64748b, #475569); }
+.oi-other     { background: #262b4d; box-shadow: none; }
+/* Grundfarben je Symbol (für die anderen Symbol-Stile) */
+.oi-screen{--c:#8b7cff;--c2:#4f7cff}.oi-translate{--c:#22c3e6;--c2:#3b82f6}.oi-bell{--c:#fb7185;--c2:#f59e0b}.oi-folder{--c:#fbbf24;--c2:#f97316}
+.oi-clipboard{--c:#34d399;--c2:#0ea5a4}.oi-calendar{--c:#f472b6;--c2:#a855f7}.oi-settings{--c:#94a3b8;--c2:#475569}.oi-friend{--c:#60a5fa;--c2:#6366f1}
+.oi-party{--c:#facc15;--c2:#f472b6}.oi-keyboard,.oi-repeat{--c:#94a3b8;--c2:#475569}.oi-orbit{--c:#8b7cff;--c2:#39d0ff}.oi-other{--c:#8d92b8;--c2:#475569}
+.oi-games{--c:#a78bfa;--c2:#ec4899}.oi-watch{--c:#f43f5e;--c2:#f59e0b}.oi-pccheck{--c:#2dd4bf;--c2:#22c55e}
+.oi-games{background:linear-gradient(135deg,#a78bfa,#ec4899)}.oi-watch{background:linear-gradient(135deg,#f43f5e,#f59e0b)}.oi-pccheck{background:linear-gradient(135deg,#2dd4bf,#16a34a)}
+.oi-camera{--c:#38bdf8;--c2:#6366f1;background:linear-gradient(135deg,#38bdf8,#6366f1)}.oi-gallery{--c:#a78bfa;--c2:#38bdf8;background:linear-gradient(135deg,#a78bfa,#38bdf8)}.oi-pin{--c:#facc15;--c2:#f97316;background:linear-gradient(135deg,#facc15,#f97316)}.oi-timer{--c:#fb923c;--c2:#ef4444;background:linear-gradient(135deg,#fb923c,#ef4444)}
+.oi-send{--c:#2dd4bf;--c2:#6366f1;background:linear-gradient(135deg,#2dd4bf,#6366f1)}
+.oi-cart{--c:#22c55e;--c2:#84cc16;background:linear-gradient(135deg,#22c55e,#84cc16)}
+.oi-mic{--c:#f43f5e;--c2:#f97316;background:linear-gradient(135deg,#f43f5e,#f97316)}

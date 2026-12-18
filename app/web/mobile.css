@@ -1,0 +1,110 @@
+/* Handy-Anpassungen für die PC-Seiten (Treffpunkt, Sprachchat, Spiele). Wird nur in der Web-App geladen. */
+html.web, html.web body { height: 100%; }
+html.web { -webkit-text-size-adjust: 100%; }
+html.web * { -webkit-tap-highlight-color: transparent; }
+html.web textarea, html.web input, html.web select { font-size: 16px !important; } /* sonst zoomt Chrome beim Tippen */
+
+/* Was es nur am PC gibt */
+html.web #btnScreen, html.web #btnWatch, html.web #mShot,
+html.web #screenBtn, html.web #set, html.web #srcPanel { display: none !important; }
+
+/* ================================================================ Treffpunkt */
+html.web.p-meet .layout { height: 100%; }
+@media (max-width: 760px) {
+  html.web.p-meet .layout { grid-template-columns: minmax(0, 1fr); }
+  html.web.p-meet .side { min-width: 0; }
+  html.web.p-meet .search { min-width: 0; }
+  html.web.p-meet .layout > .chat { display: none; }
+  html.web.in-chat .layout > .side { display: none; }
+  html.web.in-chat .layout > .chat { display: flex; }
+  html.web.p-meet .side { border-right: 0; background: transparent; }
+  html.web.p-meet .side-head { padding: 14px 14px 10px; }
+  html.web.p-meet .side-head h1 { font-size: 21px; }
+  html.web.p-meet .row { padding: 10px 8px; }
+  html.web.p-meet .av { width: 46px; height: 46px; }
+  html.web.p-meet .rname { font-size: 15.5px; }
+  html.web.p-meet .rlast { font-size: 13.5px; }
+  html.web.p-meet .chat-head { padding: 8px 8px; gap: 2px; }
+  html.web.p-meet .chat-head .back { font-size: 24px; padding: 2px 10px 4px; margin-right: 2px; }
+  html.web.p-meet .chat-head .who .av { width: 36px; height: 36px; }
+  html.web.p-meet .who .wsub { max-width: 46vw; }
+  html.web.p-meet .act span { display: none; }
+  html.web.p-meet .act { font-size: 19px; padding: 6px 10px; }
+  html.web.p-meet .msgs { padding: 10px 10px; }
+  html.web.p-meet .m { max-width: 86%; }
+  html.web.p-meet .m .av, html.web.p-meet .m .spacer { display: none; }
+  html.web.p-meet .bubble { font-size: 15.5px; }
+  html.web.p-meet .bubble.img img { max-width: 68vw; max-height: 52vh; }
+  html.web.p-meet .mtools { display: none; }
+  html.web.p-meet .m.tools .mtools { display: flex; visibility: visible; flex-direction: column; }
+  html.web.p-meet .m.tools .bubble { outline: 2px solid var(--accent, #7c6cff); }
+  html.web.p-meet .mtools button { font-size: 18px; padding: 6px; }
+  html.web.p-meet .composer { padding: 8px 8px 8px; gap: 6px; }
+  html.web.p-meet .composer textarea { min-height: 44px; border-radius: 22px; padding: 11px 14px; }
+  html.web.p-meet .composer .btn { height: 44px; min-width: 44px; border-radius: 22px; }
+  html.web.p-meet #attachMenu { min-width: 220px; }
+  html.web.p-meet #attachMenu button { padding: 13px 12px; }
+  html.web.p-meet .dialog { width: 100%; }
+}
+html.web.p-meet .back { display: none; }
+@media (max-width: 760px) { html.web.p-meet .back { display: inline-block; } }
+
+/* ================================================================ Sprachchat */
+html.web.p-call .screen { height: 100%; }
+@media (max-width: 760px) {
+  html.web.p-call #dial { padding: 16px; }
+  html.web.p-call .people { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); padding: 10px 14px; }
+  html.web.p-call .controls { gap: 14px; padding: 12px 0 14px; }
+  html.web.p-call .ctl { width: 60px; height: 60px; font-size: 24px; }
+  html.web.p-call .stage video { max-height: 45vh; }
+}
+
+/* ================================================================ Spiele */
+@media (max-width: 760px) {
+  html.web.p-games .top { padding: 10px 12px; gap: 8px; }
+  html.web.p-games .top #who { display: none; }
+  html.web.p-games #menu { padding: 4px 12px 20px; }
+  html.web.p-games .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html.web.p-games .gtile { padding: 12px; }
+  html.web.p-games .gtile .muted, html.web.p-games .gtile .small { font-size: 12px; }
+  html.web.p-games .gmeta { top: 10px; right: 10px; font-size: 11px; }
+  html.web.p-games .gicon { width: 40px; height: 40px; font-size: 22px; }
+  html.web.p-games .statbtn { float: none; display: block; margin: 8px 0 0 auto; }
+  html.web.p-games .board { padding: 10px 8px; }
+  html.web.p-games .solo-wrap { flex-direction: column; align-items: center; gap: 10px; }
+  html.web.p-games .side { width: 100%; }
+  html.web.p-games .lobby-card { padding: 16px; }
+
+  /* Blöcke (Tetris): kompakt, Spielfeld so groß wie möglich */
+  html.web.p-games .blk-opts { justify-content: center; }
+  html.web.p-games .blk-opts .small { display: none; }
+  html.web.p-games .blk { grid-template-columns: 62px auto 62px; gap: 5px; justify-content: center; }
+  html.web.p-games .blk-col { gap: 5px; }
+  html.web.p-games .blk-card { padding: 5px 5px; border-radius: 9px; }
+  html.web.p-games .blk-cap { font-size: 8px; letter-spacing: .05em; margin-bottom: 2px; }
+  html.web.p-games .blk-big { font-size: 13px; }
+  html.web.p-games .blk-mid { font-size: 12px; }
+  html.web.p-games .blk-level { font-size: 26px; padding: 0 0 3px; }
+  html.web.p-games .blk-hint { display: none; }
+  html.web.p-games .blk-col canvas { width: 100%; height: auto; }
+  html.web.p-games .blk-buddy { display: none; }
+  html.web.p-games .blk-well { padding: 3px; border-radius: 10px; }
+  html.web.p-games .blk-well canvas.blk-field { height: min(calc(100dvh - 250px), calc((100vw - 172px) * 2)); width: auto; }
+  html.web.p-games .blk ~ *, html.web.p-games .board { overflow-x: hidden; }
+  html.web.p-games .blk-fx { inset: 3px; }
+  html.web.p-games .blk-pop b { font-size: 22px; }
+  html.web.p-games .blk-pop.tetris b { font-size: 30px; }
+}
+
+/* Touch-Steuerung für Solo-Spiele */
+.pad { display: none; }
+html.web .pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); user-select: none; -webkit-user-select: none; touch-action: none; }
+html.web .pad.arrows { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 52px); justify-content: center; }
+html.web .pad button { height: 58px; border-radius: 16px; border: 1px solid var(--line, #262b4d); background: var(--panel, #14172b); color: var(--text, #e8eaff); font-size: 24px; font-weight: 800; touch-action: none; }
+html.web .pad button small { display: block; font-size: 10px; font-weight: 600; color: var(--muted, #8d92b8); }
+html.web .pad button.down { background: color-mix(in srgb, var(--accent, #7c6cff) 40%, var(--panel, #14172b)); }
+html.web .pad.arrows button { height: 52px; }
+html.web .pad.arrows .up { grid-column: 2; }
+html.web .pad.arrows .l { grid-column: 1; grid-row: 2; }
+html.web .pad.arrows .d { grid-column: 2; grid-row: 2; }
+html.web .pad.arrows .r { grid-column: 3; grid-row: 2; }

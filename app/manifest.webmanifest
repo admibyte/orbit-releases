@@ -1,0 +1,12 @@
+{
+  "name": "Orbit",
+  "short_name": "Orbit",
+  "description": "Chatten, anrufen und spielen mit deinen Orbit-Freunden",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1020",
+  "theme_color": "#0e1020",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0e1020">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://fmfmhxrmrbkzuyozinws.supabase.co wss://fmfmhxrmrbkzuyozinws.supabase.co; frame-src 'self'">
+  <title>Orbit</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="shell.css?v=1797582591">
+</head>
+<body>
+  <!-- Anmelden -->
+  <section id="login" class="login hidden">
+    <img src="icon.png" alt="" class="logo">
+    <h1>Orbit</h1>
+    <p class="muted">Chatten, anrufen und spielen – mit deinen Orbit-Freunden.</p>
+    <button id="loginBtn" class="btn big">Mit Discord anmelden</button>
+    <p id="loginMsg" class="small muted"></p>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="app hidden">
+    <div id="banner" class="banner hidden"></div>
+    <div id="stage" class="stage"></div>
+    <nav class="tabs">
+      <button data-tab="meet" class="tab on"><span class="ti">💬</span><span>Treffpunkt</span><b id="badge" class="badge hidden"></b></button>
+      <button data-tab="call" class="tab call hidden"><span class="ti">📞</span><span>Anruf</span></button>
+      <button data-tab="games" class="tab"><span class="ti">🎲</span><span>Spiele</span></button>
+      <button data-tab="recipes" class="tab"><span class="ti">🍲</span><span>Rezepte</span></button>
+      <button data-tab="more" class="tab"><span class="ti">☰</span><span>Mehr</span></button>
+    </nav>
+  </section>
+
+  <div id="overlay" class="overlay hidden"><div id="dialog" class="dialog"></div></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="shared/vendor/supabase.js"></script>
+  <script src="shell.js?v=1797582591"></script>
+</body>
+</html>

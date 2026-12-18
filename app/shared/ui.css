@@ -1,0 +1,35 @@
+/* Gemeinsames Aussehen für Modul-Fenster */
+html, body { margin: 0; height: 100%; background: var(--bg, #0b0d1a); color: var(--text, #e8eaff); font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+.muted { color: var(--muted, #8d92b8); }
+.small { font-size: 12px; }
+.hidden { display: none !important; }
+h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted, #8d92b8); margin: 4px 0 10px; }
+.btn { background: var(--accent, #7c6cff); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: transparent; border: 1px solid var(--line, #262b4d); color: var(--text, #e8eaff); }
+.wrap { padding: 16px 20px; }
+.friends { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.friend { display: flex; align-items: center; gap: 8px; background: var(--panel, #14172b); border: 2px solid var(--line, #262b4d); border-radius: 22px; padding: 4px 14px 4px 4px; cursor: pointer; }
+.friend img, .friend .initial { width: 28px; height: 28px; border-radius: 50%; }
+.friend .initial { display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent, #7c6cff), var(--accent-2, #39d0ff)); }
+.friend.sel { border-color: var(--accent, #7c6cff); background: color-mix(in srgb, var(--accent, #7c6cff) 22%, var(--panel, #14172b)); }
+.friend.off { opacity: .5; }
+textarea, input[type=text] { width: 100%; background: var(--panel, #14172b); border: 1px solid var(--line, #262b4d); color: var(--text, #e8eaff); border-radius: 8px; padding: 9px 12px; font: inherit; outline: none; resize: none; }
+textarea:focus, input[type=text]:focus { border-color: var(--accent, #7c6cff); }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 20px; border-top: 1px solid var(--line, #262b4d); background: var(--panel, #14172b); }
+footer .row { display: flex; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: var(--panel-2, #1b1f3a); border: 1px solid var(--line, #262b4d); border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.chip:hover { border-color: var(--accent, #7c6cff); }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; overflow-y: auto; }
+/* Sprachchat */
+.voicebox { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.voicewho { display: flex; gap: 4px; flex-wrap: wrap; }
+.voicewho .vm { background: var(--panel-0, #0f1224); border: 1px solid var(--line, #262b4d); border-radius: 10px; padding: 1px 8px; }
+.voicewho .vm.talk { border-color: #22c55e; box-shadow: 0 0 8px #22c55e; color: #bbf7d0; }
+.friend.group .initial { background: var(--panel-2, #22264a); font-size: 15px; }
+.friend.group { border-style: dashed; }
+.friend.group.sel { border-style: solid; }
+.btn.talking { box-shadow: 0 0 0 2px #22c55e; }

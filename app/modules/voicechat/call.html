@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <script src="../../web/bridge.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.discordapp.com; style-src 'self'; script-src 'self'; media-src 'self' blob: mediastream:">
+  <title>Orbit – Sprachchat</title>
+  <link rel="stylesheet" href="../../shared/ui.css">
+  <link rel="stylesheet" href="call.css">
+  <link rel="stylesheet" href="../../web/mobile.css">
+</head>
+<body>
+  <!-- Anrufen -->
+  <section id="dial" class="screen hidden">
+    <h1>🎙️ Sprachchat</h1>
+    <p class="muted">Wen möchtest du anrufen? Du kannst mehrere auswählen – oder später jemanden dazuholen.</p>
+    <div id="friends" class="friends"></div>
+    <div class="row">
+      <button id="callBtn" class="btn big">📞 Anrufen</button>
+      <span id="dialMsg" class="small muted"></span>
+    </div>
+    <div class="modeinfo small muted" id="modeInfo"></div>
+  </section>
+
+  <!-- Im Gespräch -->
+  <section id="talk" class="screen hidden">
+    <header class="thead">
+      <div>
+        <div id="title" class="ttitle">Sprachchat</div>
+        <div id="sub" class="small muted"></div>
+      </div>
+      <span class="grow"></span>
+      <span id="timer" class="small muted"></span>
+    </header>
+    <div id="stage" class="stage hidden">
+      <video id="stageVideo" autoplay playsinline muted></video>
+      <div class="stagebar">
+        <span class="live">LIVE</span><span id="stageName"></span>
+        <span class="grow"></span>
+        <button id="stageFull" class="sbtn" title="Vollbild (oder Doppelklick aufs Bild)">⛶ Vollbild</button>
+      </div>
+    </div>
+    <div id="people" class="people"></div>
+    <div id="addBox" class="addbox hidden">
+      <div class="small muted">Wen dazuholen?</div>
+      <div id="addFriends" class="friends"></div>
+      <div class="row"><button id="addGo" class="btn small">Einladen</button><button id="addCancel" class="btn ghost small">Abbrechen</button></div>
+    </div>
+    <footer class="controls">
+      <button id="mic" class="ctl" title="Mikrofon stumm schalten">🎙️</button>
+      <button id="deaf" class="ctl" title="Ton aus – niemanden hören">🎧</button>
+      <button id="screenBtn" class="ctl" title="Bildschirm zeigen">🖥️</button>
+      <button id="add" class="ctl" title="Jemanden dazuholen">➕</button>
+      <button id="set" class="ctl" title="Audio-Einstellungen">⚙️</button>
+      <button id="hang" class="ctl hang" title="Auflegen">📞</button>
+    </footer>
+    <div id="mode" class="modebar small muted"></div>
+  </section>
+
+  <!-- Was zeigen? -->
+  <div id="srcPanel" class="overlay hidden">
+    <div class="dialog wide">
+      <h2>🖥️ Was möchtest du zeigen?</h2>
+      <p class="small muted">Alle im Gespräch sehen es direkt im Sprachchat. Ein einzelnes Fenster (z.B. nur das Spiel) zeigt nichts anderes von deinem Bildschirm.</p>
+      <div id="sources" class="sources"><div class="small muted">Lade …</div></div>
+      <div class="row">
+        <label class="small">Qualität
+          <select id="srcQ">
+            <option value="1920/30">Full HD, 30 Bilder/s – empfohlen</option>
+            <option value="1920/60">Full HD, 60 Bilder/s – für Spiele, braucht schnelles Internet</option>
+            <option value="1280/30">720p, 30 Bilder/s – für langsames Internet</option>
+          </select>
+        </label>
+        <span class="grow"></span>
+        <button id="srcCancel" class="btn ghost">Abbrechen</button>
+      </div>
+      <p id="srcErr" class="small err"></p>
+    </div>
+  </div>
+
+  <!-- Beendet -->
+  <section id="ended" class="screen hidden">
+    <div class="endbox">
+      <div class="big">👋</div>
+      <h2 id="endText">Gespräch beendet</h2>
+      <div class="row center"><button id="again" class="btn">Neuer Anruf</button><button id="closeWin" class="btn ghost">Schließen</button></div>
+    </div>
+  </section>
+
+  <script src="../../shared/friends.js"></script>
+  <script src="../../shared/rtc.js"></script>
+  <script src="../../shared/room.js"></script>
+  <script src="../../shared/voice.js"></script>
+  <script src="call.js"></script>
+  <script src="../../web/mobile.js"></script>
+</body>
+</html>

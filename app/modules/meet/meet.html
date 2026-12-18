@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <script src="../../web/bridge.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://fmfmhxrmrbkzuyozinws.supabase.co wss://fmfmhxrmrbkzuyozinws.supabase.co">
+  <title>Orbit – Treffpunkt</title>
+  <link rel="stylesheet" href="../../shared/ui.css">
+  <link rel="stylesheet" href="meet.css">
+  <link rel="stylesheet" href="../../web/mobile.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="side">
+      <div class="side-head">
+        <h1>💬 Treffpunkt</h1>
+        <button id="newGroup" class="btn ghost small" title="Neue Gruppe">＋ Gruppe</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Suchen …">
+      <div id="list" class="list"></div>
+    </aside>
+    <main class="chat" id="chat">
+      <div class="empty-chat" id="emptyChat">
+        <div class="big">💬</div>
+        <h2>Willkommen im Treffpunkt</h2>
+        <p class="muted">Links einen Freund oder eine Gruppe wählen. Oben im Chat kannst du anrufen, deinen Bildschirm zeigen oder zusammen schauen – Dateien und Screenshots schickst du über die Büroklammer.</p>
+      </div>
+      <header class="chat-head hidden" id="chatHead">
+        <div class="who" id="who"></div>
+        <span class="grow"></span>
+        <button class="btn ghost act" id="btnCall" title="Anrufen">📞 <span>Anrufen</span></button>
+        <button class="btn ghost act" id="btnScreen" title="Bildschirm zeigen">🖥️ <span>Zeigen</span></button>
+        <button class="btn ghost act" id="btnWatch" title="Zusammen schauen">🎬 <span>Schauen</span></button>
+        <button class="btn ghost act icon" id="btnInfo" title="Einstellungen">⋯</button>
+      </header>
+      <div class="msgs hidden" id="msgs"></div>
+      <div class="drop hidden" id="drop">Loslassen zum Schicken</div>
+      <footer class="composer hidden" id="composer">
+        <div class="attach">
+          <button class="btn ghost icon" id="btnAttach" title="Datei, Bild oder Screenshot schicken">📎</button>
+          <div class="menu hidden" id="attachMenu">
+            <button id="mShot">📸 Screenshot aufnehmen</button>
+            <button id="mFile">📄 Datei oder Bild auswählen</button>
+          </div>
+        </div>
+        <textarea id="text" rows="1" maxlength="4000" placeholder="Nachricht schreiben …"></textarea>
+        <button class="btn" id="btnSend" title="Senden (Enter)">➤</button>
+      </footer>
+    </main>
+  </div>
+  <div id="overlay" class="overlay hidden"><div id="dialog" class="dialog"></div></div>
+  <div id="viewer" class="viewer hidden"><img id="viewerImg" alt=""><div class="vbar"><button class="btn ghost small" id="viewerSave">⬇ Speichern</button><button class="btn ghost small" id="viewerClose">✕ Schließen</button></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="../../shared/vendor/supabase.js"></script>
+  <script src="meet.js"></script>
+  <script src="../../web/mobile.js"></script>
+</body>
+</html>

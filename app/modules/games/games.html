@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <script src="../../web/bridge.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.discordapp.com; style-src 'self'; script-src 'self'">
+  <title>Orbit – Spiele</title>
+  <link rel="stylesheet" href="../../shared/ui.css">
+  <link rel="stylesheet" href="../../shared/icons.css">
+  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="../../web/mobile.css">
+</head>
+<body>
+  <header class="top">
+    <button class="btn ghost small hidden" id="back">‹ Spiele</button>
+    <h1 id="title">Spiele</h1>
+    <span class="grow"></span>
+    <div id="voice"></div>
+    <button class="btn ghost small" id="sound" title="Ton an/aus">🔊</button>
+    <span id="who" class="muted small"></span>
+  </header>
+
+  <main id="menu" class="menu"></main>
+
+  <section id="lobby" class="lobby hidden">
+    <div class="lobby-card">
+      <h2 id="lobby-title"></h2>
+      <p id="lobby-desc" class="muted"></p>
+      <h3>Am Tisch</h3>
+      <div id="lobby-players" class="players"></div>
+      <div id="lobby-host">
+        <h3>Freunde einladen</h3>
+        <div id="lobby-friends" class="friends"></div>
+        <div class="row">
+          <button class="btn ghost" id="invite">Einladen</button>
+          <span id="lobby-msg" class="small muted"></span>
+        </div>
+        <div class="row end">
+          <span id="lobby-need" class="small muted"></span>
+          <button class="btn" id="start">Spiel starten</button>
+        </div>
+      </div>
+      <p id="lobby-wait" class="muted hidden">Warte, bis der Gastgeber das Spiel startet …</p>
+    </div>
+  </section>
+
+  <section id="play" class="play hidden">
+    <div id="board" class="board"></div>
+    <div id="over" class="over hidden">
+      <span id="over-text"></span>
+      <button class="btn" id="again">Nochmal</button>
+      <button class="btn ghost" id="leave">Zur Auswahl</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/icons.js"></script>
+  <script src="../../shared/friends.js"></script>
+  <script src="../../shared/rtc.js"></script>
+  <script src="../../shared/room.js"></script>
+  <script src="../../shared/voice.js"></script>
+  <script src="sfx.js"></script>
+  <script src="cards.js"></script>
+  <script src="g-poker.js"></script>
+  <script src="g-blackjack.js"></script>
+  <script src="g-orbit10.js"></script>
+  <script src="g-duels.js"></script>
+  <script src="g-kniffel.js"></script>
+  <script src="g-draw.js"></script>
+  <script src="g-words.js"></script>
+  <script src="g-buddy.js"></script>
+  <script src="g-solo.js"></script>
+  <script src="games.js"></script>
+  <script src="../../web/mobile.js"></script>
+</body>
+</html>

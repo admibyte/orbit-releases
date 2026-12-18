@@ -464,7 +464,7 @@ async function bookDialog() {
     switcher,
     h('label', { class: 'field' }, 'Name', name),
     h('div', { class: 'field' }, 'Gemeinsam mit', people),
-    !D.orbit ? h('p', { class: 'muted small' }, 'Angemeldet als ', h('b', {}, (D.user.user_metadata && (D.user.user_metadata.full_name || D.user.user_metadata.name)) || 'du'), ' · ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); D.logout(); } }, 'Abmelden')) : h('p', { class: 'muted small' }, 'Fürs Handy: ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); D.openLink(D.webUrl); } }, D.webUrl), ' im Browser öffnen und „Zum Startbildschirm hinzufügen“.'),
+    D.inApp ? null : !D.orbit ? h('p', { class: 'muted small' }, 'Angemeldet als ', h('b', {}, (D.user.user_metadata && (D.user.user_metadata.full_name || D.user.user_metadata.name)) || 'du'), ' · ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); D.logout(); } }, 'Abmelden')) : h('p', { class: 'muted small' }, 'Fürs Handy: ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); D.openLink(D.webUrl); } }, D.webUrl), ' im Browser öffnen und „Zum Startbildschirm hinzufügen“.'),
     h('div', { class: 'foot' }, h('button', { class: 'btn ghost', onclick: closeSheet }, 'Schließen'),
       own ? h('button', { class: 'btn', onclick: async () => {
         try { await D.saveBook({ name: name.value.trim() || 'Unser Kochbuch', shared_with: [...chosen] }); closeSheet(); toast('Gespeichert.'); showList(); } catch (e) { toast(clean(e), true); }
